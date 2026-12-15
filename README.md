@@ -1,66 +1,68 @@
-# Caso Guerreros Bolivia: plataforma para torneos de artes marciales
+🇺🇸 English | 🇪🇸 [Español](README.es.md)
 
-> *EN: Case study — tournament management platform for a Bolivian grappling/BJJ event: athlete registration with payment receipts, weigh-in, dynamic brackets, mat schedule, live results, admin panel and an event assistant (Next.js 14, Tailwind, Supabase Auth/RLS/Storage, Netlify).*
+# Guerreros Bolivia Case Study: Martial Arts Tournament Platform
 
-**Plataforma web para organizar el torneo Guerreros Bolivia (Gi · NoGi · Grappling): inscripciones con comprobante de pago, pesaje, llaves dinámicas, cronograma por áreas de combate, resultados en vivo, panel de administración y asistente del evento.**
+> Case study — tournament management platform for a Bolivian grappling/BJJ event: athlete registration with payment receipts, weigh-in, dynamic brackets, mat schedule, live results, admin panel and an event assistant (Next.js 14, Tailwind, Supabase Auth/RLS/Storage, Netlify).
+
+**A web platform to run the Guerreros Bolivia tournament (Gi · NoGi · Grappling): registration with payment receipt, weigh-in, dynamic brackets, schedule per combat area, live results, an admin panel and an event assistant.**
 
 ![Next.js 14](https://img.shields.io/badge/Next.js%2014-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white) ![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
 
-> **Nota:** proyecto desarrollado para la organización del evento. Este repositorio documenta el caso sin código fuente ni datos personales de atletas.
+> **Note:** project developed for the event's organization. This repository documents the case without source code or athletes' personal data.
 
-![Logo del evento](docs/imagenes/logo.png)
+![Event logo](docs/imagenes/logo.png)
 
 ---
 
-## Problema
+## Problem
 
-Los torneos locales se organizaban con formularios sueltos, planillas y grupos de WhatsApp: inscripciones y pagos difíciles de verificar, llaves armadas a mano que se rompían cuando un atleta no daba el peso, y horarios que nadie conocía con certeza el día del evento.
+Local tournaments were organized with loose forms, spreadsheets and WhatsApp groups: registrations and payments that were hard to verify, hand-built brackets that broke when an athlete missed weight, and schedules that nobody knew for certain on the day of the event.
 
-## Solución
+## Solution
 
-- **Registro de atletas** en tres pasos (datos personales, datos técnicos por disciplina/categoría/peso, comprobante de pago) con cuenta propia y perfil móvil.
-- **Aprobación de inscripciones** por el comité desde el panel `/admin`, con roles de administrador.
-- **Llaves (brackets) dinámicas** que se regeneran a medida que entran atletas; generación de llaves oficiales antes del pesaje.
-- **Pesaje** con eliminación de atletas fuera de tolerancia y **propagación automática** en las llaves.
-- **Cronograma con horas por área de combate** y **registro de resultados en vivo**.
-- **Asistente del evento** para responder dudas frecuentes de atletas y público.
-- Guías operativas para el comité (flujo del día del torneo, soporte, respaldo y límites del plan gratuito).
+- **Athlete registration** in three steps (personal data, technical data by discipline/category/weight, payment receipt) with their own account and a mobile profile.
+- **Registration approval** by the committee from the `/admin` panel, with administrator roles.
+- **Dynamic brackets** that regenerate as athletes join; generation of official brackets before weigh-in.
+- **Weigh-in** with removal of athletes outside tolerance and **automatic propagation** through the brackets.
+- **Schedule with times per combat area** and **live results recording**.
+- **Event assistant** to answer frequent questions from athletes and the public.
+- Operating guides for the committee (tournament-day flow, support, backup and free-plan limits).
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-    AT["Atleta (móvil)"] --> WEB["Next.js 14 + Tailwind<br/>(Netlify)"]
-    PUB["Público"] --> WEB
-    ADM["Comité / admin"] --> WEB
+    AT["Athlete (mobile)"] --> WEB["Next.js 14 + Tailwind<br/>(Netlify)"]
+    PUB["Public"] --> WEB
+    ADM["Committee / admin"] --> WEB
     WEB --> AUTH["Supabase Auth<br/>roles"]
-    WEB --> DB[("Postgres + RLS<br/>atletas · llaves · combates")]
-    WEB --> ST["Supabase Storage<br/>fotos y comprobantes privados"]
-    DB --> BR["Llaves dinámicas<br/>pesaje → propagación"]
-    BR --> CR["Cronograma por área<br/>resultados en vivo"]
+    WEB --> DB[("Postgres + RLS<br/>athletes · brackets · matches")]
+    WEB --> ST["Supabase Storage<br/>private photos and receipts"]
+    DB --> BR["Dynamic brackets<br/>weigh-in → propagation"]
+    BR --> CR["Schedule per area<br/>live results"]
 ```
 
-## Capturas
+## Screenshots
 
-Sede del evento (imagen general, sin datos personales):
+Event venue (general image, no personal data):
 
-![Sede del torneo](docs/imagenes/sede.jpg)
+![Tournament venue](docs/imagenes/sede.jpg)
 
-*Las capturas de la app con listas de atletas no se publican porque contienen datos personales.*
+*App screenshots with athlete lists are not published because they contain personal data.*
 
-## Resultados
+## Results
 
-- **Primera edición: 110 atletas registrados y 166 combates** gestionados con la plataforma.
-- Segunda edición en preparación con la misma plataforma.
+- **First edition: 110 registered athletes and 166 matches** managed with the platform.
+- Second edition in preparation on the same platform.
 
-## Mi rol
+## My role
 
-Diseño y desarrollo completo de la plataforma, modelo de datos y reglas de seguridad en Supabase, despliegue y guías operativas para el comité (a través de IA FACIL BOLIVIA).
+Complete design and development of the platform, data model and security rules in Supabase, deployment and operating guides for the committee (through IA FACIL BOLIVIA).
 
 ## Stack
 
-Next.js 14 · React 18 · TypeScript · Tailwind CSS · Supabase (Auth, Postgres con RLS, Storage, RPC) · Netlify
+Next.js 14 · React 18 · TypeScript · Tailwind CSS · Supabase (Auth, Postgres with RLS, Storage, RPC) · Netlify
 
-## Derechos
+## Rights
 
-© 2026 Ivan Fabricio Pedraza Araujo. **Todos los derechos reservados.** Este repositorio es un caso de estudio documental: no contiene código fuente, credenciales ni datos del cliente.
+© 2026 Ivan Fabricio Pedraza Araujo. **All rights reserved.** This repository is a documentary case study: it contains no source code, credentials or client data.
